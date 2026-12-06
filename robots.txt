@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://minimalistjournal.github.io/minimalist-journal/sitemap.xml
+Sitemap: https://fachrizaljulian.github.io/minimalist-journal/sitemap.xml
