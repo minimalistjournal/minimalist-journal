@@ -1,75 +1,199 @@
-/* ------------------------------------------------------------------
-   EDIT HERE. One object per piece.
-   cat:  "Tops" | "Bottoms" | "Footwear" | "Accessories"
-   for:  "men" | "women" | "unisex"
-   img:  paste the photo URL (leave "" to show a neutral placeholder)
-   url:  your Shopee affiliate link
-------------------------------------------------------------------- */
-const PRODUCTS = [
-  { name:"Heavyweight Plain Cotton Tee", desc:"Heavy 24s combed cotton tee in boxy fit.", price:67200, cat:"Tops", for:"men", img:"images/tops-1.jpg", url:"#" },
-  { name:"Oversized Linen Blouse", desc:"Breathable lightweight linen relaxed shirt.", price:135000, cat:"Tops", for:"women", img:"", url:"#" },
-  { name:"Minimalist Wool-Blend Jacket", desc:"Tailored outerwear for modern layering.", price:650000, cat:"Tops", for:"unisex", img:"", url:"#" },
-  { name:"Ribbed Minimalist Knit Top", desc:"Soft crewneck slim fit knitwear top.", price:115000, cat:"Tops", for:"women", img:"", url:"#" },
-  { name:"Relaxed Pleated Trousers", desc:"Tailored wide-leg smart casual pants.", price:210000, cat:"Bottoms", for:"men", img:"", url:"#" },
-  { name:"High-Waist Wide Linen Pants", desc:"Flowy aesthetic high-rise minimalist pants.", price:175000, cat:"Bottoms", for:"women", img:"", url:"#" },
-  { name:"Nylon Minimalist Utility Shorts", desc:"Quick-dry elastic waistband lounge shorts.", price:95000, cat:"Bottoms", for:"men", img:"", url:"#" },
-  { name:"High-Rise Midi A-Line Skirt", desc:"Clean silhouette Korean style midi skirt.", price:145000, cat:"Bottoms", for:"women", img:"", url:"#" },
-  { name:"Low-Top Black Canvas Sneakers", desc:"Classic vulcanized sole daily sneakers.", price:280000, cat:"Footwear", for:"unisex", img:"", url:"#" },
-  { name:"Pointed Leather Slip Mules", desc:"Sleek daily wear flat leather loafers.", price:320000, cat:"Footwear", for:"women", img:"", url:"#" },
-  { name:"Genuine Leather Chunky Derby Shoes", desc:"Lug sole dress shoes for modern casual fit.", price:850000, cat:"Footwear", for:"men", img:"", url:"#" },
-  { name:"Minimalist Strap Leather Sandals", desc:"Slim ankle strap casual flat summer sandals.", price:165000, cat:"Footwear", for:"women", img:"", url:"#" }
+// 1. Data Layanan TMJ Studio (Static & Editorial Focus — Tanpa Video Editing)
+const servicesData = [
+  {
+    index: "01",
+    title: "Brand Identity & Visual System",
+    target: "For Startups, SMEs & Rebranding Ventures",
+    description:
+      "We build cohesive visual architectures that command trust at first glance. By pairing human art direction with AI-assisted mood exploration, we deliver timeless brand systems.",
+    deliverables: [
+      "Logo & Monogram Suite",
+      "Color & Typography System",
+      "Brand Guidelines Book",
+      "Visual Positioning"
+    ]
+  },
+  {
+    index: "02",
+    title: "Social Media Management",
+    target: "For Instagram & LinkedIn Brand Presence",
+    description:
+      "End-to-end editorial management for your digital channels. We structure monthly content pillars, maintain aesthetic consistency, and track organic audience growth.",
+    deliverables: [
+      "Monthly Editorial Calendar",
+      "Account Optimization",
+      "Feed Grid Curation",
+      "Performance Reporting"
+    ]
+  },
+  {
+    index: "03",
+    title: "Editorial & Static Content Creation",
+    target: "For High-Retention Visual Storytelling",
+    description:
+      "Magazine-grade static visuals designed to stop the scroll. We craft educational carousels, campaign key visuals, and AI-enhanced product showcases without costly studio shoots.",
+    deliverables: [
+      "Editorial Carousels",
+      "Campaign Key Visuals",
+      "AI Product Mockups",
+      "Digital Catalog Assets"
+    ]
+  },
+  {
+    index: "04",
+    title: "Strategic Copywriting",
+    target: "For B2B Thought-Leadership & Brand Voice",
+    description:
+      "Words engineered for clarity and persuasion. From sharp social captions and landing page narratives to executive LinkedIn articles and industry newsletters.",
+    deliverables: [
+      "Brand Voice & Messaging",
+      "High-Converting Captions",
+      "LinkedIn Thought-Leadership",
+      "Website & Newsletter Copy"
+    ]
+  }
 ];
-const CATEGORIES = ["Tops","Bottoms","Footwear","Accessories"];
-const GENDERS = [["all","All"],["men","Men"],["women","Women"]];
 
-const state = { cat:"all", gender:"all" };
-const $ = id => document.getElementById(id);
-const rupiah = n => "Rp " + n.toLocaleString("id-ID");
-const pad = n => String(n).padStart(3, "0");
+// 2. Data Portofolio / Selected Work (Bisa diisi gambar asli di folder images/ nanti)
+const workData = [
+  {
+    id: 1,
+    category: "Branding",
+    year: "2026",
+    title: "TMJ Editorial System",
+    summary:
+      "Complete brand transformation from digital archive to a hybrid creative studio—establishing typography rules, color tokens, and verbal identity.",
+    artTitle: "TMJ — 01",
+    artSub: "Identity & Design System",
+    img: "" // Isi path gambar jika sudah ada, misal: "images/work-1.jpg"
+  },
+  {
+    id: 2,
+    category: "Social Media",
+    year: "2026",
+    title: "B2B Industrial LinkedIn Positioning",
+    summary:
+      "Structured corporate social presence and visual carousel templates tailored for manufacturing outreach and decision-maker credibility.",
+    artTitle: "B2B Grid",
+    artSub: "LinkedIn & Visual Direction",
+    img: ""
+  },
+  {
+    id: 3,
+    category: "Editorial & Copy",
+    year: "2026",
+    title: "AI & Tech Daily Dispatch",
+    summary:
+      "Editorial newsletter system and custom header art direction built for international readers seeking concise, factual industry reporting.",
+    artTitle: "Dispatch",
+    artSub: "Editorial Copy & Art Direction",
+    img: ""
+  },
+  {
+    id: 4,
+    category: "Branding",
+    year: "2026",
+    title: "Minimalist Apparel Visual Direction",
+    summary:
+      "AI-assisted product staging and clean catalog curation designed to elevate everyday essentials into museum-grade digital exhibits.",
+    artTitle: "Archive 02",
+    artSub: "Visual Curation & Art Direction",
+    img: ""
+  }
+];
 
-function buildFilters(){
-  $("gender").innerHTML = GENDERS.map(([v,l]) =>
-    `<button type="button" data-gender="${v}" aria-pressed="${state.gender===v}">${l}</button>`).join("");
-  const present = CATEGORIES.filter(c => PRODUCTS.some(p => p.cat === c));
-  $("tabs").innerHTML = [["all","All items"], ...present.map(c => [c,c])].map(([v,l]) =>
-    `<button type="button" data-cat="${v}" aria-pressed="${state.cat===v}">${l}</button>`).join("");
+// Render Services
+const servicesContainer = document.getElementById("servicesContainer");
+
+function renderServices() {
+  if (!servicesContainer) return;
+  servicesContainer.innerHTML = servicesData
+    .map(
+      (service) => `
+      <div class="service-row">
+        <div class="service-index">[ ${service.index} ]</div>
+        <div class="service-name">
+          <h3>${service.title}</h3>
+          <span class="service-target">${service.target}</span>
+        </div>
+        <div class="service-details">
+          <p>${service.description}</p>
+          <div class="deliverables-tags">
+            ${service.deliverables
+              .map((item) => `<span class="deliverable-pill">${item}</span>`)
+              .join("")}
+          </div>
+        </div>
+      </div>
+    `
+    )
+    .join("");
 }
 
-function card(p){
-  const media = p.img
-    ? `<img src="${p.img}" alt="${p.name}" loading="lazy">`
-    : `<div class="ph" aria-hidden="true">TMJ</div>`;
-  return `<article class="card">
-    <figure class="plate">${media}</figure>
-    <div class="meta"><span>${p.cat}</span><span>No. ${pad(p.id)}</span></div>
-    <h3 class="name">${p.name}</h3>
-    <p class="desc">${p.desc}</p>
-    <div class="buy">
-      <span class="price">${rupiah(p.price)}</span>
-      <a class="shop" href="${p.url}" target="_blank" rel="noopener sponsored">View on Shopee</a>
-    </div>
-  </article>`;
+// Render Work Grid
+const workContainer = document.getElementById("workContainer");
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+function renderWork(filter = "all") {
+  if (!workContainer) return;
+  const filtered =
+    filter === "all"
+      ? workData
+      : workData.filter((item) => item.category === filter);
+
+  workContainer.innerHTML = filtered
+    .map(
+      (work) => `
+      <article class="work-card">
+        <div class="work-visual">
+          ${
+            work.img
+              ? `<img src="${work.img}" alt="${work.title}" loading="lazy" />`
+              : `<div class="work-placeholder-art">
+                  <span>${work.artTitle}</span>
+                  <small>${work.artSub}</small>
+                </div>`
+          }
+        </div>
+        <div class="work-info">
+          <div class="work-meta">
+            <span class="mono-tag">${work.category}</span>
+            <span class="mono-tag">${work.year}</span>
+          </div>
+          <h3>${work.title}</h3>
+          <p>${work.summary}</p>
+        </div>
+      </article>
+    `
+    )
+    .join("");
 }
 
-function render(){
-  const list = PRODUCTS
-    .map((p, i) => ({ ...p, id: i + 1 }))
-    .filter(p => (state.cat === "all" || p.cat === state.cat) &&
-                 (state.gender === "all" || p.for === state.gender || p.for === "unisex"));
-  $("grid").innerHTML = list.length
-    ? list.map(card).join("")
-    : `<div class="empty" style="grid-column:1/-1"><p>Nothing here yet.</p><button type="button" id="reset">Show all items</button></div>`;
-  $("count").textContent = `${list.length} ${list.length === 1 ? "piece" : "pieces"}`;
-  document.querySelectorAll("[data-gender]").forEach(b => b.setAttribute("aria-pressed", b.dataset.gender === state.gender));
-  document.querySelectorAll("[data-cat]").forEach(b => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
-}
-
-document.addEventListener("click", e => {
-  const g = e.target.closest("[data-gender]"), c = e.target.closest("[data-cat]");
-  if (g) { state.gender = g.dataset.gender; render(); }
-  else if (c) { state.cat = c.dataset.cat; render(); }
-  else if (e.target.id === "reset") { state.cat = state.gender = "all"; render(); }
+// Filter Event Listeners
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderWork(btn.dataset.filter);
+  });
 });
 
-buildFilters();
-render();
+// Mobile Navigation Toggle
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+if (menuToggle && navLinks) {
+  menuToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+    });
+  });
+}
+
+// Initialize
+renderServices();
+renderWork();
