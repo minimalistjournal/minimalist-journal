@@ -1,76 +1,181 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Minimalist Journal (TMJ)</title>
-<meta name="description" content="TMJ is an independent journal and digital museum of minimalist, clean and timeless clothing and accessories.">
-<meta name="theme-color" content="#F8F7F3">
-<meta property="og:title" content="The Minimalist Journal (TMJ)">
-<meta property="og:description" content="An archive of clothes made to be kept.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B1C1A'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23F8F7F3'%3ET%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TMJ Studio — The Mind & Machine Journal</title>
+  <meta name="description" content="Hybrid creative studio combining human taste and AI precision for brand identity, social media management, editorial content, and strategic copywriting." />
+  
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans & Space Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap bar">
-    <a class="logo" href="./">The Minimalist Journal</a>
-    <nav class="gender" id="gender" aria-label="Collection"></nav>
-  </div>
-</header>
+  <!-- Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-main">TMJ STUDIO</span>
+        <span class="brand-sub">The Mind &amp; Machine Journal</span>
+      </a>
+      
+      <nav class="nav-links" id="navLinks">
+        <a href="#approach">Approach</a>
+        <a href="#services">Services</a>
+        <a href="#work">Selected Work</a>
+        <a href="#contact" class="btn-nav">Start a Project</a>
+      </nav>
 
-<main>
-  <section class="wrap hero" aria-labelledby="hero-title">
-    <h1 id="hero-title">An archive of clothes made to be kept.</h1>
-    <div class="hero-side">
-      <p>TMJ is an independent journal and digital museum. We collect minimalist, clean and timeless clothing and accessories, and arrange them so they are easy to look at and easy to keep.</p>
-      <p class="issue">Issue 01, October 2026</p>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+      </button>
     </div>
-  </section>
+  </header>
 
-  <div class="filters">
-    <div class="wrap">
-      <div class="tabs" id="tabs" role="group" aria-label="Category"></div>
-      <span class="count" id="count" aria-live="polite"></span>
-    </div>
-  </div>
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-meta">
+          <span class="mono-tag">[ EST. 2026 — HYBRID CREATIVE AGENCY ]</span>
+          <span class="mono-tag">HUMAN TASTE. MACHINE PACE.</span>
+        </div>
+        
+        <h1 class="hero-title">
+          Where <em>human intuition</em> meets <em>AI precision</em> to build brands that matter.
+        </h1>
+        
+        <p class="hero-desc">
+          TMJ Studio crafts enduring brand identities, editorial social ecosystems, and sharp strategic copy—powered by senior creative direction and accelerated by intelligent systems.
+        </p>
 
-  <section class="wrap shelf" aria-label="Collection">
-    <div class="grid" id="grid"></div>
-  </section>
+        <div class="hero-actions">
+          <a href="#contact" class="btn-primary">Book a Discovery Call</a>
+          <a href="#services" class="btn-secondary">Explore Capabilities</a>
+        </div>
+      </div>
+    </section>
 
-  <section class="about" id="about">
-    <div class="wrap">
-      <h2>How we choose</h2>
-      <div class="about-body">
-        <dl>
-          <dt>Minimal</dt>
-          <dd>No loud logos and no excess detail. If a piece needs decoration to be interesting, it doesn’t make the archive.</dd>
-          <dt>Clean</dt>
-          <dd>Simple lines, honest fabrics and considered proportions.</dd>
-          <dt>Timeless</dt>
-          <dd>We look for pieces that will still make sense in five years, not five weeks.</dd>
-        </dl>
-        <p>TMJ doesn’t sell clothes. Every piece links to a seller on Shopee, where you can check sizes, reviews and stock before you buy.</p>
+    <!-- The Hybrid Edge (Approach) -->
+    <section id="approach" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-tag">[ 01 / THE HYBRID EDGE ]</span>
+          <h2 class="section-title">Why Mind <em>&amp;</em> Machine?</h2>
+        </div>
+
+        <div class="approach-grid">
+          <div class="approach-card">
+            <span class="mono-num">MIND // 01</span>
+            <h3>Human Creative Direction</h3>
+            <p>
+              Algorithms cannot feel culture, nuance, or brand soul. Every visual decision, strategic angle, and narrative arc is led by human editorial taste.
+            </p>
+          </div>
+
+          <div class="approach-card">
+            <span class="mono-num">MACHINE // 02</span>
+            <h3>AI-Accelerated Execution</h3>
+            <p>
+              We integrate AI workflows for deep market research, rapid visual prototyping, and structured scaling—delivering agency-grade output without bloated timelines.
+            </p>
+          </div>
+
+          <div class="approach-card highlight-card">
+            <span class="mono-num">JOURNAL // 03</span>
+            <h3>Documented Growth</h3>
+            <p>
+              No guesswork or vanity metrics. We treat your brand like a living publication—auditing, refining, and recording measurable equity month over month.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Services (4 Pillars - Static & Editorial Focus) -->
+    <section id="services" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-tag">[ 02 / CAPABILITIES ]</span>
+          <h2 class="section-title">Focused on <em>static</em> &amp; <em>editorial</em> excellence.</h2>
+        </div>
+
+        <div class="services-list" id="servicesContainer">
+          <!-- Rendered dynamically via script.js for easy updates -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Works / Capabilities Showcase -->
+    <section id="work" class="section border-top">
+      <div class="container">
+        <div class="section-header">
+          <span class="mono-tag">[ 03 / SELECTED ARCHIVE ]</span>
+          <h2 class="section-title">Curated <em>systems</em> &amp; visual directions.</h2>
+        </div>
+
+        <div class="filter-bar" id="workFilters">
+          <button class="filter-btn active" data-filter="all">All Work</button>
+          <button class="filter-btn" data-filter="Branding">Branding</button>
+          <button class="filter-btn" data-filter="Social Media">Social Media</button>
+          <button class="filter-btn" data-filter="Editorial & Copy">Editorial &amp; Copy</button>
+        </div>
+
+        <div class="work-grid" id="workContainer">
+          <!-- Rendered dynamically via script.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Contact / CTA -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-box">
+          <span class="mono-tag light">[ 04 / INITIATE COLLABORATION ]</span>
+          <h2 class="contact-title">Ready to elevate your brand’s <em>visual</em> and <em>verbal</em> presence?</h2>
+          <p class="contact-desc">
+            Whether you are launching a new venture or repositioning an established company, let’s discuss how TMJ Studio can structure your next chapter.
+          </p>
+
+          <div class="contact-actions">
+            <!-- Ganti nomor WhatsApp di bawah (format 628xxx) sesuai nomor bisnis Anda -->
+            <a href="https://wa.me/6281234567890?text=Halo%20TMJ%20Studio,%20saya%20tertarik%20diskusi%20untuk%20project%20brand%20saya." target="_blank" rel="noopener" class="btn-light">
+              Chat via WhatsApp
+            </a>
+            <a href="mailto:hello@tmjstudio.id" class="btn-outline-light">
+              hello@tmjstudio.id
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="brand-main">TMJ STUDIO</span>
+        <p class="footer-tagline">The Mind &amp; Machine Journal — Human Taste. Machine Pace.</p>
+      </div>
+      
+      <div class="footer-links">
+        <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#top">Back to Top ↑</a>
       </div>
     </div>
-  </section>
-</main>
+    <div class="container footer-bottom">
+      <span class="mono-tag">&copy; 2026 TMJ STUDIO. ALL RIGHTS RESERVED.</span>
+      <span class="mono-tag">DESIGNED &amp; CURATED IN INDONESIA</span>
+    </div>
+  </footer>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <nav class="foot-nav" aria-label="Footer">
-      <a href="about.html">About</a>
-      <a href="privacy.html">Privacy</a>
-      <span>© 2026 The Minimalist Journal</span>
-    </nav>
-  </div>
-</footer>
-
-<script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
